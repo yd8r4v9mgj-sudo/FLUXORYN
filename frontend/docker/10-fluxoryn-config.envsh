@@ -1,0 +1,21 @@
+#!/bin/sh
+# Sourced by the nginx image entrypoint before templates are rendered.
+# Derives WS_BASE_URL and writes the runtime config consumed by the browser.
+
+: "${API_BASE_URL:=http://localhost:8080}"
+API_BASE_URL="${API_BASE_URL%/}"
+case "$API_BASE_URL" in
+  http://*|https://*) ;;
+  *) API_BASE_URL="https://${API_BASE_URL}" ;;
+esac
+if [ -z "${WS_BASE_URL:-}" ]; then
+  WS_BASE_URL=$(printf '%s' "$API_BASE_URL" | sed -e 's#^https://#wss://#' -e 's#^http://#ws://#')
+fi
+export API_BASE_URL WS_BASE_URL
+: "${PORT:=8080}"
+export PORT
+
+cat > /usr/share/nginx/html/config.js <<JS
+window.FLUXORYN_CONFIG = { apiBaseUrl: "${API_BASE_URL}", wsBaseUrl: "${WS_BASE_URL}" };
+JS
+echo "fluxoryn: API_BASE_URL=${API_BASE_URL} WS_BASE_URL=${WS_BASE_URL}"

@@ -1,0 +1,5 @@
+.env
+.env.local
+backend/target
+node_modules
+.DS_Store

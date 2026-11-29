@@ -1,0 +1,52 @@
+[package]
+name = "fluxoryn"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "FLUXORYN - real-time simulation showing the value of demand driven supply chains"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "fluxoryn"
+path = "src/main.rs"
+
+[lib]
+name = "fluxoryn"
+path = "src/lib.rs"
+
+[dependencies]
+axum = { version = "0.7.9", features = ["ws", "macros"] }
+tokio = { version = "1.41", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "timeout"] }
+sqlx = { version = "0.8.2", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "uuid",
+    "chrono",
+    "json",
+    "migrate",
+    "macros",
+] }
+redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+jsonwebtoken = "9.3"
+argon2 = "0.5"
+thiserror = "1"
+anyhow = "1"
+futures = "0.3"
+
+[dev-dependencies]
+http-body-util = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

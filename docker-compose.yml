@@ -1,0 +1,59 @@
+# Local stack: Postgres, Redis, two backend replicas (to exercise the
+# multi-replica fan-out and failover) and the frontend.
+#   docker compose up --build
+#   open http://localhost:5173
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fluxoryn
+      POSTGRES_PASSWORD: fluxoryn
+      POSTGRES_DB: fluxoryn
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fluxoryn"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api-1: &api
+    build: ./backend
+    environment: &api-env
+      DATABASE_URL: postgres://fluxoryn:fluxoryn@postgres:5432/fluxoryn
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: local-dev-secret-local-dev-secret-0123
+      FRONTEND_ORIGINS: http://localhost:5173
+      ADMIN_EMAILS: admin@example.com
+      LOG_FORMAT: text
+      INSTANCE_ID: api-1
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  # Second replica: open a run's WebSocket on :8081 and it streams the same
+  # simulation executed on api-1. Stop api-1 and api-2 resumes the run.
+  api-2:
+    <<: *api
+    environment:
+      <<: *api-env
+      INSTANCE_ID: api-2
+    ports: ["8081:8080"]
+
+  web:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://localhost:8080
+    ports: ["5173:8080"]
+    depends_on: [api-1]
+
+volumes:
+  pgdata:
