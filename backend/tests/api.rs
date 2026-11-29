@@ -125,7 +125,7 @@ async fn auth_flow_and_permissions() {
 
     // Guests cannot save scenarios.
     let guest = guest_token(&app).await;
-    let body = json!({"name": "Mine", "params": {"days": 60}});
+    let body = json!({"name": "Mine", "params": {"days": 90}});
     let (s, _) = call(
         &app,
         Method::POST,
