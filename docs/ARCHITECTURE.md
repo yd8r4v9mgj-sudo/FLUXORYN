@@ -44,7 +44,7 @@ No request or WebSocket depends on which replica serves it.
 
 ### Capacity notes
 
-- Each replica executes up to `MAX_CONCURRENT_RUNS` simulations; a run costs microseconds of CPU per tick, so the limit is mostly about DB write rate (one batched insert per 10 days per run).
+- Services run in Railway's Amsterdam region (ams). Each replica executes up to `MAX_CONCURRENT_RUNS` simulations; a run costs microseconds of CPU per tick, so the limit is mostly about DB write rate (one batched insert per 10 days per run).
 - Because each replica pattern-subscribes to all runs, Pub/Sub traffic grows with *total* live runs × replicas. This is fine for hundreds of concurrent live runs. Beyond that, switch the hub to per-run `SUBSCRIBE` on demand (the hub already knows which runs have local viewers).
 - Postgres connections: `replicas × DB_MAX_CONNECTIONS` must stay below the Postgres limit.
 - Backpressure: at most 500 queued runs globally; per-user and per-IP rate limits in Redis.
