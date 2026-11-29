@@ -62,6 +62,13 @@ curl -s -X POST $API/api/runs -H "Authorization: Bearer $TOKEN" -H 'Content-Type
   -d '{"scenario_id":"00000000-0000-4000-8000-000000000001","params":{"noise_cv":0.4},"speed":20}'
 ```
 
+## Enquiries ("Start a Conversation")
+
+| Method | Path | Auth | Notes |
+|---|---|---|---|
+| POST | `/api/inquiries` | none | `{name, email, company?, role?, topic, message}`; topic ∈ platform, consulting, solutions, broadcast, other. 202 `{status, id}`. 5 per hour per IP; a filled `website` honeypot is acknowledged but not stored |
+| GET | `/api/inquiries?limit=` | admin | Newest first (default 100, max 500) |
+
 ## WebSocket: `GET /ws/runs/:id`
 
 Connect to any replica. Server → client messages:

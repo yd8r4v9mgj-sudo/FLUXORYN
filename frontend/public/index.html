@@ -3,180 +3,287 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FLUXORYN · The value of demand-driven supply chains</title>
-  <meta name="description" content="Live, shared simulations comparing forecast-driven and demand-driven (DDMRP) supply chains: bullwhip, inventory, service and cost." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 20c6-10 10 6 16-4s8-2 8-2' stroke='%232dd4bf' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/config.js"></script>
-  <script type="module" src="/js/app.js"></script>
+  <title>FLUXORYN · Orchestrating the Autonomous Supply Chain</title>
+  <meta name="description" content="The intelligence layer transforming demand, data and complexity into continuously orchestrated decisions." />
+  <meta name="theme-color" content="#FCFBF7" />
+  <meta property="og:site_name" content="FLUXORYN" />
+  <meta property="og:title" content="FLUXORYN · Orchestrating the Autonomous Supply Chain" />
+  <meta property="og:description" content="The intelligence layer transforming demand, data and complexity into continuously orchestrated decisions." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:image" content="/assets/og.png" />
+  <link rel="stylesheet" href="/css/site.css" />
+
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20c6-10 10 6 16-4s8-2 8-2" /></svg>
-      <div>
-        <h1>FLUXORYN</h1>
-        <p>See why demand-driven supply chains beat forecast push — live.</p>
-      </div>
-    </div>
-    <div class="top-actions">
-      <span class="pill" id="conn-pill" title="Live connection">offline</span>
-      <span class="pill" id="viewers-pill" title="People watching this run" hidden>👁 0</span>
-      <button class="btn ghost" id="user-btn" type="button">…</button>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="FLUXORYN home">
+        <img class="brand-symbol" src="/assets/symbol.png" alt="" width="78" height="30" />
+        <img class="brand-word" src="/assets/wordmark.png" alt="FLUXORYN" width="150" height="15" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/platform">Platform</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/solutions">Solutions</a>
+        <a href="/broadcast">Broadcast</a>
+        <a href="/perspectives">Perspectives</a>
+        <a href="/company">Company</a>
+        <a class="cta primary small" href="/contact">Start a Conversation <span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="panel" aria-label="Scenario setup">
-      <h2>1 · Pick a scenario</h2>
-      <div id="scenario-list" class="scenario-list" role="radiogroup"></div>
-
-      <h2>2 · Tune the world</h2>
-      <form id="controls" class="controls" autocomplete="off">
-        <label>Days <output data-for="days"></output>
-          <input type="range" name="days" min="28" max="365" step="1" />
-        </label>
-        <label>Demand noise <output data-for="noise"></output>
-          <input type="range" name="noise" min="0" max="0.6" step="0.05" />
-        </label>
-        <fieldset>
-          <legend><label class="check"><input type="checkbox" name="shockOn" /> Demand shock</label></legend>
-          <label>Size <output data-for="shockMultiplier"></output>
-            <input type="range" name="shockMultiplier" min="0.4" max="3" step="0.1" />
-          </label>
-          <label>Starts day <output data-for="shockStart"></output>
-            <input type="range" name="shockStart" min="7" max="300" step="1" />
-          </label>
-          <label>Lasts <output data-for="shockDuration"></output>
-            <input type="range" name="shockDuration" min="1" max="60" step="1" />
-          </label>
-          <label class="check"><input type="checkbox" name="knownPromotion" /> Known in advance (planned promotion)</label>
-        </fieldset>
-        <fieldset>
-          <legend><label class="check"><input type="checkbox" name="disruptionOn" /> Factory disruption</label></legend>
-          <label>Capacity left <output data-for="disruptionCapacity"></output>
-            <input type="range" name="disruptionCapacity" min="0" max="0.9" step="0.05" />
-          </label>
-          <label>Starts day <output data-for="disruptionStart"></output>
-            <input type="range" name="disruptionStart" min="7" max="300" step="1" />
-          </label>
-          <label>Lasts <output data-for="disruptionDuration"></output>
-            <input type="range" name="disruptionDuration" min="1" max="90" step="1" />
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend>Lead times (days)</legend>
-          <div class="grid4">
-            <label>Retail<input type="number" name="ltRetailer" min="1" max="60" /></label>
-            <label>Distr.<input type="number" name="ltDistributor" min="1" max="60" /></label>
-            <label>Factory<input type="number" name="ltFactory" min="1" max="60" /></label>
-            <label>Supplier<input type="number" name="ltSupplier" min="1" max="60" /></label>
+  <main id="main">
+<section class="hero">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <p class="eyebrow">Supply Chain Decision Intelligence</p>
+            <h1 class="display">Supply Chains Were Built to Plan.<br /><span class="soft">We Are Building Them to Think.</span></h1>
+            <p class="lead">The intelligence layer transforming demand, data and complexity into continuously orchestrated decisions.</p>
+            <div class="cta-row">
+              <a class="cta primary" href="/platform">Discover FLUXORYN <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="cta ghost" href="/lab">Explore Tomorrow <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </fieldset>
-        <label>Random seed<input type="number" name="seed" min="0" max="999999" /></label>
-        <label>Speed <output data-for="speed"></output>
-          <input type="range" name="speed" min="1" max="60" step="1" value="12" />
-        </label>
-        <div class="row">
-          <button class="btn primary" id="start-btn" type="submit">▶ Run live simulation</button>
+          <div class="hero-visual" aria-hidden="true"><canvas data-hero-network></canvas></div>
         </div>
-        <div class="row">
-          <button class="btn ghost small" id="save-btn" type="button">Save scenario</button>
-          <button class="btn ghost small" id="reset-btn" type="button">Reset</button>
-        </div>
-        <p class="form-error" id="form-error" role="alert"></p>
-      </form>
-    </aside>
-
-    <section class="stage" aria-label="Simulation">
-      <div class="stage-head">
-        <div>
-          <h2 id="run-title">No run selected</h2>
-          <p class="muted" id="run-sub">Start a simulation or join a live run on the right.</p>
-        </div>
-        <div class="player">
-          <span class="badge" id="run-status">idle</span>
-          <button class="btn ghost small" id="play-btn" type="button" disabled>⏸</button>
-          <input type="range" id="scrubber" min="0" max="0" value="0" disabled aria-label="Simulation day" />
-          <span class="mono" id="day-label">day – / –</span>
-          <button class="btn ghost small" id="share-btn" type="button" disabled title="Copy link to this run">Share</button>
-          <button class="btn danger small" id="cancel-btn" type="button" hidden>Stop</button>
+        <div class="tagline-band">
+          <strong>Orchestrating the Autonomous Supply Chain.</strong>
+          <span>Sense. Predict. Simulate. Decide. Orchestrate. Optimize.</span>
         </div>
       </div>
-
-      <div class="flow-wrap">
-        <canvas id="flow" aria-label="Animated supply chain flow"></canvas>
-        <div class="legend">
-          <span><i class="sw t"></i>Traditional</span>
-          <span><i class="sw d"></i>Demand-driven</span>
-          <span><i class="sw z r"></i><i class="sw z y"></i><i class="sw z g"></i>DDMRP buffer zones, line = net flow</span>
-          <span><i class="sw dash"></i>orders upstream</span>
-        </div>
-      </div>
-
-      <div class="kpis" id="kpis">
-        <article class="kpi" data-kpi="fill_rate"><h3>Customer fill rate</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
-        <article class="kpi" data-kpi="avg_inventory"><h3>Average inventory</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
-        <article class="kpi" data-kpi="total_cost"><h3>Total cost</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
-        <article class="kpi" data-kpi="bullwhip"><h3>Bullwhip at supplier</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
-      </div>
-
-      <div class="summary" id="summary" hidden></div>
-
-      <div class="charts">
-        <figure><figcaption>Orders placed · Traditional <small>(per echelon)</small></figcaption><canvas id="chart-orders-t"></canvas></figure>
-        <figure><figcaption>Orders placed · Demand-driven <small>(same scale)</small></figcaption><canvas id="chart-orders-d"></canvas></figure>
-        <figure><figcaption>Total inventory in the chain</figcaption><canvas id="chart-inventory"></canvas></figure>
-        <figure><figcaption>Customer demand</figcaption><canvas id="chart-demand"></canvas></figure>
-      </div>
-      <div class="legend echelons" id="echelon-legend"></div>
     </section>
 
-    <aside class="panel" aria-label="Runs">
-      <h2>Live &amp; recent runs</h2>
-      <p class="muted small">Every run is public. Join any one: everyone watching sees the same simulation in real time.</p>
-      <ul id="run-list" class="run-list"></ul>
-
-      <h2>How to read it</h2>
-      <div class="explainer">
-        <p><b>Traditional</b>: every echelon forecasts the orders it receives and orders up to a forecast-based target. Small demand changes get amplified upstream — the <em>bullwhip effect</em>.</p>
-        <p><b>Demand-driven (DDMRP)</b>: strategic stock buffers decouple the chain. Each buffer has red, yellow and green zones sized from average daily usage and lead time. A replenishment order is placed only when the <em>net flow position</em> (on hand + on order − qualified demand) drops into yellow or red.</p>
-        <p>Both chains see the <b>identical customer demand</b>; any difference comes from the planning logic alone. Watch the order lines: forecast push swings wildly at the supplier while buffers keep the signal calm.</p>
+    <section class="section alt" id="intelligence-before-action">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Intelligence Before Action</p>
+          <h2 class="title">The decision is where value begins.</h2>
+        </div>
+        <div class="reveal">
+          <p class="lead">Supply chains do not suffer from a lack of data. They suffer from decisions made too late, in isolation, or without understanding what comes next.</p>
+          <p>FLUXORYN connects demand, inventory, capacity, fulfilment and operational signals into a continuously evolving understanding of the network.</p>
+          <p class="strong">Not simply to show what is happening.<br />To determine what should happen next.</p>
+        </div>
       </div>
-    </aside>
+    </section>
+
+    <section class="section" id="intelligence-layer">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">The Intelligence Layer</p>
+          <h2 class="title">Between Signal and Decision.</h2>
+          <p class="lead">Every supply chain generates signals. Demand changes. Inventory moves. Capacity tightens. Priorities shift. Disruptions emerge.</p>
+          <p>FLUXORYN transforms these signals into intelligence and intelligence into coordinated decisions.</p>
+        </div>
+        <p class="muted small reveal" style="margin-bottom:14px">One continuous cycle</p>
+        <ol class="cycle reveal" aria-label="The FLUXORYN cycle">
+          <li style="--c:#9BB59C"><span class="n">01</span><span class="v">Sense</span></li>
+          <li style="--c:#5B7C68"><span class="n">02</span><span class="v">Predict</span></li>
+          <li style="--c:#5B7C68"><span class="n">03</span><span class="v">Simulate</span></li>
+          <li style="--c:#2D3436"><span class="n">04</span><span class="v">Decide</span></li>
+          <li style="--c:#D9A273"><span class="n">05</span><span class="v">Orchestrate</span></li>
+          <li style="--c:#D9A273"><span class="n">06</span><span class="v">Optimize</span></li>
+        </ol>
+        <p class="statement reveal" style="margin-top:56px">One connected network. One objective:<br /><span class="accent">A supply chain that gets better with every decision.</span></p>
+      </div>
+    </section>
+
+    <section class="section tight flush-top" id="cycle">
+      <div class="wrap pillars">
+        <article class="pillar reveal" style="--c:#9BB59C">
+          <span class="tag">SENSE</span>
+          <h3>Sense What Others Miss.</h3>
+          <div><p>Connect demand, inventory, capacity, orders and operational events into a dynamic understanding of the network. Know what is happening as it happens.</p></div>
+        </article>
+        <article class="pillar reveal" style="--c:#5B7C68">
+          <span class="tag">PREDICT</span>
+          <h3>Anticipate What Comes Next.</h3>
+          <div><p>Recognize changing demand, emerging constraints and operational risks before they become problems.</p><p class="strong">The advantage is not reacting faster. It is knowing earlier.</p></div>
+        </article>
+        <article class="pillar reveal" style="--c:#5B7C68">
+          <span class="tag">SIMULATE</span>
+          <h3>Explore Tomorrow.</h3>
+          <div><p>Evaluate alternative scenarios before they become reality. Understand consequences across the network before committing to a decision.</p><p class="strong">Explore thousands of possibilities. Choose the one that matters.</p><a class="cta link" href="/lab">Enter the Simulation Lab <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="pillar reveal" style="--c:#2D3436">
+          <span class="tag">DECIDE</span>
+          <h3>Turn Intelligence Into Decisions.</h3>
+          <div><p>Visibility tells you where you are. Prediction tells you where you may be going.</p><p class="strong">Decision Intelligence determines what to do next.</p><p>FLUXORYN evaluates alternatives against priorities, constraints and business objectives, transforming complexity into clear, actionable decisions.</p></div>
+        </article>
+        <article class="pillar reveal" style="--c:#D9A273">
+          <span class="tag">ORCHESTRATE</span>
+          <h3>Orchestrate the Whole.</h3>
+          <div><p>Demand affects inventory. Inventory affects fulfilment. Fulfilment affects capacity. Capacity affects transportation.</p><p class="strong">Nothing in a supply chain happens in isolation. Neither should optimization.</p><p>FLUXORYN connects decisions across functions, locations and time horizons to optimize the performance of the network as a whole.</p></div>
+        </article>
+      </div>
+      <div class="wrap">
+        <div class="callout reveal" style="margin-top:64px">
+          <span class="muted small" style="display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">The FLUXORYN principle</span>
+          One network. One intelligence layer. Continuously orchestrated.
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="demand-intelligence">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Demand Intelligence</p>
+          <h2 class="title">Demand Is the Signal.<br />Intelligence Is the Response.</h2>
+        </div>
+        <div class="reveal">
+          <p class="lead">Being demand-driven is not simply about predicting demand more accurately. It is about allowing demand to continuously influence what happens next.</p>
+          <div class="chips" style="margin:28px 0">
+            <span class="chip">Where inventory should be.</span>
+            <span class="chip">Where capacity will be needed.</span>
+            <span class="chip">How orders should be fulfilled.</span>
+            <span class="chip">How resources should be deployed.</span>
+            <span class="chip">How the network should respond.</span>
+          </div>
+          <p class="strong">FLUXORYN turns demand from an input into a plan into a live signal for continuous orchestration.</p>
+          <a class="cta link" href="/lab">See demand-driven decisions in motion <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="trusted-autonomy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Trusted Autonomy</p>
+          <h2 class="title">From Assisted Intelligence<br />to Intelligent Autonomy.</h2>
+          <p class="lead" style="color:#E7E3DB">Autonomy should never be the starting point. <strong style="color:#fff">Trust is.</strong></p>
+        </div>
+        <ol class="ladder reveal" aria-label="The path to trusted autonomy">
+          <li style="--i:0"><b>SEE</b><span>Understand the network.</span></li>
+          <li style="--i:1"><b>ANTICIPATE</b><span>Recognize what is coming.</span></li>
+          <li style="--i:2"><b>RECOMMEND</b><span>Let intelligence identify the best response.</span></li>
+          <li style="--i:3"><b>ORCHESTRATE</b><span>Coordinate decisions end-to-end.</span></li>
+          <li style="--i:4"><b>AUTOMATE</b><span>Execute trusted decisions within defined boundaries.</span></li>
+          <li style="--i:5"><b>SELF-OPTIMIZE</b><span>Learn from outcomes and continuously adapt.</span></li>
+        </ol>
+        <div class="ladder-axis" aria-hidden="true"><span>Assisted intelligence</span><span>Trusted autonomy</span></div>
+        <p class="statement reveal" style="color:#fff;margin-top:64px">Human judgment where it matters.<br /><span style="color:#9BB59C">Machine intelligence where it creates advantage.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="consulting">
+      <div class="wrap split">
+        <div class="reveal">
+          <p class="eyebrow">Consulting + Technology</p>
+          <h2 class="title">Technology Is Only Half the Transformation.</h2>
+          <p class="lead" style="margin-top:24px">You cannot simply install an autonomous supply chain.<br /><strong style="color:var(--ink)">You have to design one.</strong></p>
+        </div>
+        <div class="reveal">
+          <ul class="questions">
+            <li>Which decisions should remain human?</li>
+            <li>Which should be augmented by AI?</li>
+            <li>Which can become autonomous?</li>
+            <li>Which signals matter?</li>
+            <li>Which constraints define the decision?</li>
+            <li>How must the operating model evolve?</li>
+          </ul>
+          <p style="margin-top:28px">FLUXORYN combines deep supply chain expertise, strategic consulting, artificial intelligence and software engineering to translate those answers into operational reality.</p>
+          <p class="strong">We don't just transform systems. We transform how supply chains make decisions.</p>
+          <a class="cta ghost" href="/consulting">Explore Consulting <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="impact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Business Impact</p>
+          <h2 class="title">Intelligence That Performs.</h2>
+        </div>
+        <div class="impact reveal">
+          <div><h3>Higher Service</h3><p>Anticipate demand and protect availability.</p></div>
+          <div><h3>Lower Inventory</h3><p>Position inventory where it creates value.</p></div>
+          <div><h3>Better Capacity Utilization</h3><p>Align resources with what comes next.</p></div>
+          <div><h3>Faster Decisions</h3><p>Move beyond periodic planning cycles.</p></div>
+          <div><h3>Greater Resilience</h3><p>Recognize risks before they become disruption.</p></div>
+          <div><h3>Less Manual Intervention</h3><p>Automate the repeatable. Elevate the exceptional.</p></div>
+          <div><h3>Lower Total Cost</h3><p>Optimize performance across the network, not within silos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conviction">
+      <div class="wrap narrow reveal">
+        <p class="eyebrow">Our Conviction</p>
+        <h2 class="title">Supply Chains Can Think.</h2>
+        <p class="lead" style="margin-top:26px">The next generation of supply chains will not simply be more connected. They will be more intelligent.</p>
+        <p>They will understand their environment. Anticipate change. Evaluate alternatives. Coordinate decisions. Learn from outcomes. Continuously improve.</p>
+        <p class="statement" style="margin-top:36px">This is not the next generation of planning.<br /><span class="accent">It is what comes after planning.</span></p>
+      </div>
+    </section>
+
+    <section class="section tight alt" id="broadcast">
+      <div class="wrap cards two">
+        <a class="card reveal" href="/broadcast">
+          <span class="kicker">FLUXORYN Broadcast</span>
+          <h3>Conversations Beyond the Expected.</h3>
+          <p>Leaders, innovators and unconventional thinkers exploring the intersection of supply chain, artificial intelligence and autonomous decision-making.</p>
+          <span class="more">Explore FLUXORYN Broadcast →</span>
+        </a>
+        <a class="card reveal" href="/perspectives">
+          <span class="kicker">FLUXORYN Perspectives</span>
+          <h3>Thinking Beyond the Planning Horizon.</h3>
+          <p>Ideas and perspectives for leaders shaping the next generation of supply chains.</p>
+          <span class="more">Explore Our Thinking →</span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <dialog id="auth-dialog">
-    <form method="dialog" id="auth-form" class="auth">
-      <h2 id="auth-title">Sign in</h2>
-      <p class="muted small">Guests can run simulations. A free account also lets you save scenarios.</p>
-      <label id="name-row" hidden>Display name<input name="display_name" maxlength="60" /></label>
-      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
-      <label>Password<input name="password" type="password" required minlength="10" autocomplete="current-password" /></label>
-      <p class="form-error" id="auth-error" role="alert"></p>
-      <div class="row">
-        <button class="btn primary" id="auth-submit" value="submit">Sign in</button>
-        <button class="btn ghost" id="auth-switch" type="button">Create account instead</button>
-        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="close">
+        <div>
+          <p class="eyebrow">FLUXORYN</p>
+          <h2>The Future Is Not Planned.<br />It Is Orchestrated.</h2>
+        </div>
+        <div>
+          <p>Tomorrow's supply chains will not simply process more data. They will understand what is changing, anticipate what comes next, evaluate alternatives, make better decisions, learn from outcomes and continuously adapt.</p>
+          <p class="strong close-note">This is not the next generation of planning. This is what comes after planning.</p>
+          <div class="cta-row"><a class="cta on-dark" href="/contact">Start a Conversation <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
       </div>
-    </form>
-  </dialog>
-
-  <dialog id="save-dialog">
-    <form method="dialog" id="save-form" class="auth">
-      <h2>Save scenario</h2>
-      <label>Name<input name="name" required maxlength="120" /></label>
-      <label>Description<textarea name="description" maxlength="2000" rows="3"></textarea></label>
-      <label class="check"><input type="checkbox" name="is_public" checked /> Visible to everyone</label>
-      <p class="form-error" id="save-error" role="alert"></p>
-      <div class="row">
-        <button class="btn primary" value="submit">Save</button>
-        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      <div class="cols">
+        <div>
+          <a class="brand" href="/" aria-label="FLUXORYN home"><img class="brand-logo" src="/assets/logo-light.png" alt="FLUXORYN" width="260" height="162" /></a>
+          <p class="tag">Orchestrating the Autonomous Supply Chain.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/platform">Platform</a></li>
+            <li><a href="/consulting">Consulting</a></li>
+            <li><a href="/solutions">Solutions</a></li>
+            <li><a href="/lab">Simulation Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Thinking</h4>
+          <ul>
+            <li><a href="/broadcast">Broadcast</a></li>
+            <li><a href="/perspectives">Perspectives</a></li>
+            <li><a href="/company">Company</a></li>
+            <li><a href="/contact">Start a Conversation</a></li>
+          </ul>
+        </div>
       </div>
-    </form>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript>FLUXORYN needs JavaScript to run simulations.</noscript>
+      <div class="base">
+        <span>© <span data-year>2026</span> FLUXORYN. The Future Is Not Planned. It Is Orchestrated.</span>
+        <a href="/legal">Imprint &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/hero.js" defer></script>
 </body>
 </html>

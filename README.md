@@ -1,6 +1,8 @@
 # FLUXORYN
 
-**See why demand-driven supply chains beat forecast push, live.**
+**Orchestrating the Autonomous Supply Chain.**
+
+The FLUXORYN website (Home, Platform, Consulting, Solutions, Broadcast, Perspectives, Company, Start a Conversation) plus the **Simulation Lab** at `/lab`: live proof of demand-driven decisions.
 
 FLUXORYN is a public web application that runs real-time, shared simulations of a four-echelon supply chain (Supplier → Factory → Distributor → Retailer → Customers). Each simulation runs two chains side by side on the **same customer demand**:
 
@@ -29,8 +31,10 @@ backend/            Rust (Axum, Tokio, SQLx, redis-rs): API, WebSockets, runner,
   src/sim/          Pure deterministic simulation engine (no I/O)
   migrations/       SQLx migrations (schema + presets), embedded in the binary
   tests/api.rs      End-to-end tests against real Postgres + Redis
-frontend/           Static ES-module frontend served by nginx (no build step)
-  public/js/        app, flow animation, charts, API/WebSocket clients
+frontend/           Static site served by nginx (clean URLs, no build step in the container)
+  src/              Page sources + shared layout; `python3 tools/build_pages.py` writes public/*.html
+  public/           Generated pages, css/site.css (brand system), styles.css (Lab), assets/ (logo)
+  public/js/        site, hero animation, contact form, Lab app, flow animation, charts, API/WebSocket clients
   tests/            node:test unit tests
 .railway/railway.ts Railway Infrastructure-as-Code (api, web, Postgres, Redis)
 docker-compose.yml  Full local stack with two backend replicas
@@ -57,6 +61,10 @@ cargo run                        # migrations run automatically
 # frontend
 cd frontend && npm run serve     # http://localhost:5173 (uses public/config.js)
 ```
+
+## Editing website pages
+
+Edit `frontend/src/pages/*.html` (front matter on top) or `frontend/src/layout.html`, then run `python3 frontend/tools/build_pages.py` and commit both the sources and the generated `public/*.html`. Brand colours live at the top of `frontend/public/css/site.css`.
 
 ## Tests
 

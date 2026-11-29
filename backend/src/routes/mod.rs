@@ -2,6 +2,7 @@
 
 mod auth;
 mod health;
+mod inquiries;
 mod meta;
 mod runs;
 mod scenarios;
@@ -87,6 +88,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/:id", get(runs::get_one).delete(runs::delete))
         .route("/runs/:id/frames", get(runs::frames))
         .route("/runs/:id/cancel", post(runs::cancel))
+        .route("/inquiries", get(inquiries::list).post(inquiries::create))
         .layer(TimeoutLayer::new(Duration::from_secs(20)));
 
     Router::new()

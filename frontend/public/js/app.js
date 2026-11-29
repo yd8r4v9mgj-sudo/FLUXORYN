@@ -16,8 +16,8 @@ const api = new ApiClient(API);
 const state = new RunState();
 
 const ECHELON_COLORS = {
-  traditional: ['#fde68a', '#fbbf24', '#f59e0b', '#b45309'],
-  demand_driven: ['#99f6e4', '#5eead4', '#14b8a6', '#0f766e'],
+  traditional: ['#D6D3CC', '#B5B1A8', '#8C8F8A', '#5E615D'],
+  demand_driven: ['#C9DACA', '#9BB59C', '#5B7C68', '#3B5244'],
 };
 
 const ui = {
@@ -457,7 +457,7 @@ function renderHead() {
   $('#share-btn').disabled = !r;
   const vp = $('#viewers-pill');
   vp.hidden = !r;
-  vp.textContent = `👁 ${state.viewers}`;
+  vp.textContent = `${state.viewers} watching`;
   const canCancel = r && state.isLive && api.user && (api.user.id === r.owner_id || api.user.role === 'admin');
   $('#cancel-btn').hidden = !canCancel;
 }
@@ -474,8 +474,8 @@ function queueRender() {
 function bands() {
   const p = state.run?.params ?? {};
   const out = [];
-  if (p.shock) out.push({ from: p.shock.start_day, to: p.shock.start_day + p.shock.duration, color: 'rgba(250,204,21,0.08)' });
-  if (p.disruption) out.push({ from: p.disruption.start_day, to: p.disruption.start_day + p.disruption.duration, color: 'rgba(239,68,68,0.10)' });
+  if (p.shock) out.push({ from: p.shock.start_day, to: p.shock.start_day + p.shock.duration, color: 'rgba(155, 181, 156,0.08)' });
+  if (p.disruption) out.push({ from: p.disruption.start_day, to: p.disruption.start_day + p.disruption.duration, color: 'rgba(217, 114, 107,0.08)' });
   return out;
 }
 
@@ -502,11 +502,11 @@ function render() {
     bands: b,
     cursor: null,
     series: [
-      { name: 'Traditional', color: '#f5a524', values: state.totalInventory('traditional', upto), width: 2 },
-      { name: 'Demand-driven', color: '#2dd4bf', values: state.totalInventory('demand_driven', upto), width: 2 },
+      { name: 'Traditional', color: '#8C8F8A', values: state.totalInventory('traditional', upto), width: 2 },
+      { name: 'Demand-driven', color: '#5B7C68', values: state.totalInventory('demand_driven', upto), width: 2 },
     ],
   });
-  charts.demand.set({ xMax, bands: b, cursor: null, series: [{ name: 'Demand', color: '#c4b5fd', values: state.demand(upto), width: 1.5 }] });
+  charts.demand.set({ xMax, bands: b, cursor: null, series: [{ name: 'Demand', color: '#9BB59C', values: state.demand(upto), width: 1.5 }] });
   renderSummary();
 }
 

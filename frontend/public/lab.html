@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulation Lab · FLUXORYN</title>
+  <meta name="description" content="Explore Tomorrow. Live, shared simulations comparing forecast-driven planning with a demand-driven supply chain on identical demand." />
+  <meta name="theme-color" content="#FCFBF7" />
+  <meta property="og:site_name" content="FLUXORYN" />
+  <meta property="og:title" content="Simulation Lab · FLUXORYN" />
+  <meta property="og:description" content="Explore Tomorrow. Live, shared simulations comparing forecast-driven planning with a demand-driven supply chain on identical demand." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:image" content="/assets/og.png" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/config.js"></script>
+</head>
+<body class="page-lab">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="FLUXORYN home">
+        <img class="brand-symbol" src="/assets/symbol.png" alt="" width="78" height="30" />
+        <img class="brand-word" src="/assets/wordmark.png" alt="FLUXORYN" width="150" height="15" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/platform">Platform</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/solutions">Solutions</a>
+        <a href="/broadcast">Broadcast</a>
+        <a href="/perspectives">Perspectives</a>
+        <a href="/company">Company</a>
+        <a class="cta primary small" href="/contact">Start a Conversation <span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="lab-hero">
+      <div class="wrap lab-hero-row">
+        <div>
+          <p class="eyebrow">Simulation Lab</p>
+          <h1>Explore Tomorrow.</h1>
+          <p class="lead">Two supply chains. Identical demand. One plans by forecast, one is driven by demand. Choose a scenario and watch each network decide, live.</p>
+        </div>
+        <div class="lab-toolbar">
+          <span class="pill" id="conn-pill" title="Live connection">offline</span>
+          <span class="pill" id="viewers-pill" title="People watching this run" hidden>0 watching</span>
+          <button class="btn ghost" id="user-btn" type="button">…</button>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+    <aside class="panel" aria-label="Scenario setup">
+      <h2>1 · Pick a scenario</h2>
+      <div id="scenario-list" class="scenario-list" role="radiogroup"></div>
+
+      <h2>2 · Tune the world</h2>
+      <form id="controls" class="controls" autocomplete="off">
+        <label>Days <output data-for="days"></output>
+          <input type="range" name="days" min="28" max="365" step="1" />
+        </label>
+        <label>Demand noise <output data-for="noise"></output>
+          <input type="range" name="noise" min="0" max="0.6" step="0.05" />
+        </label>
+        <fieldset>
+          <legend><label class="check"><input type="checkbox" name="shockOn" /> Demand shock</label></legend>
+          <label>Size <output data-for="shockMultiplier"></output>
+            <input type="range" name="shockMultiplier" min="0.4" max="3" step="0.1" />
+          </label>
+          <label>Starts day <output data-for="shockStart"></output>
+            <input type="range" name="shockStart" min="7" max="300" step="1" />
+          </label>
+          <label>Lasts <output data-for="shockDuration"></output>
+            <input type="range" name="shockDuration" min="1" max="60" step="1" />
+          </label>
+          <label class="check"><input type="checkbox" name="knownPromotion" /> Known in advance (planned promotion)</label>
+        </fieldset>
+        <fieldset>
+          <legend><label class="check"><input type="checkbox" name="disruptionOn" /> Factory disruption</label></legend>
+          <label>Capacity left <output data-for="disruptionCapacity"></output>
+            <input type="range" name="disruptionCapacity" min="0" max="0.9" step="0.05" />
+          </label>
+          <label>Starts day <output data-for="disruptionStart"></output>
+            <input type="range" name="disruptionStart" min="7" max="300" step="1" />
+          </label>
+          <label>Lasts <output data-for="disruptionDuration"></output>
+            <input type="range" name="disruptionDuration" min="1" max="90" step="1" />
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Lead times (days)</legend>
+          <div class="grid4">
+            <label>Retail<input type="number" name="ltRetailer" min="1" max="60" /></label>
+            <label>Distr.<input type="number" name="ltDistributor" min="1" max="60" /></label>
+            <label>Factory<input type="number" name="ltFactory" min="1" max="60" /></label>
+            <label>Supplier<input type="number" name="ltSupplier" min="1" max="60" /></label>
+          </div>
+        </fieldset>
+        <label>Random seed<input type="number" name="seed" min="0" max="999999" /></label>
+        <label>Speed <output data-for="speed"></output>
+          <input type="range" name="speed" min="1" max="60" step="1" value="12" />
+        </label>
+        <div class="row">
+          <button class="btn primary" id="start-btn" type="submit">▶ Run live simulation</button>
+        </div>
+        <div class="row">
+          <button class="btn ghost small" id="save-btn" type="button">Save scenario</button>
+          <button class="btn ghost small" id="reset-btn" type="button">Reset</button>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+    </aside>
+
+    <section class="stage" aria-label="Simulation">
+      <div class="stage-head">
+        <div>
+          <h2 id="run-title">No run selected</h2>
+          <p class="muted" id="run-sub">Start a simulation or join a live run on the right.</p>
+        </div>
+        <div class="player">
+          <span class="badge" id="run-status">idle</span>
+          <button class="btn ghost small" id="play-btn" type="button" disabled>⏸</button>
+          <input type="range" id="scrubber" min="0" max="0" value="0" disabled aria-label="Simulation day" />
+          <span class="mono" id="day-label">day – / –</span>
+          <button class="btn ghost small" id="share-btn" type="button" disabled title="Copy link to this run">Share</button>
+          <button class="btn danger small" id="cancel-btn" type="button" hidden>Stop</button>
+        </div>
+      </div>
+
+      <div class="flow-wrap">
+        <canvas id="flow" aria-label="Animated supply chain flow"></canvas>
+        <div class="legend">
+          <span><i class="sw t"></i>Traditional</span>
+          <span><i class="sw d"></i>Demand-driven</span>
+          <span><i class="sw z r"></i><i class="sw z y"></i><i class="sw z g"></i>DDMRP buffer zones, line = net flow</span>
+          <span><i class="sw dash"></i>orders upstream</span>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis">
+        <article class="kpi" data-kpi="fill_rate"><h3>Customer fill rate</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
+        <article class="kpi" data-kpi="avg_inventory"><h3>Average inventory</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
+        <article class="kpi" data-kpi="total_cost"><h3>Total cost</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
+        <article class="kpi" data-kpi="bullwhip"><h3>Bullwhip at supplier</h3><div class="vals"><span class="t">–</span><span class="d">–</span></div><p class="delta">–</p></article>
+      </div>
+
+      <div class="summary" id="summary" hidden></div>
+
+      <div class="charts">
+        <figure><figcaption>Orders placed · Traditional <small>(per echelon)</small></figcaption><canvas id="chart-orders-t"></canvas></figure>
+        <figure><figcaption>Orders placed · Demand-driven <small>(same scale)</small></figcaption><canvas id="chart-orders-d"></canvas></figure>
+        <figure><figcaption>Total inventory in the chain</figcaption><canvas id="chart-inventory"></canvas></figure>
+        <figure><figcaption>Customer demand</figcaption><canvas id="chart-demand"></canvas></figure>
+      </div>
+      <div class="legend echelons" id="echelon-legend"></div>
+    </section>
+
+    <aside class="panel" aria-label="Runs">
+      <h2>Live &amp; recent runs</h2>
+      <p class="muted small">Every run is public. Join any one: everyone watching sees the same simulation in real time.</p>
+      <ul id="run-list" class="run-list"></ul>
+
+      <h2>How to read it</h2>
+      <div class="explainer">
+        <p><b>Traditional</b>: every echelon forecasts the orders it receives and orders up to a forecast-based target. Small demand changes get amplified upstream — the <em>bullwhip effect</em>.</p>
+        <p><b>Demand-driven (DDMRP)</b>: strategic stock buffers decouple the chain. Each buffer has red, yellow and green zones sized from average daily usage and lead time. A replenishment order is placed only when the <em>net flow position</em> (on hand + on order − qualified demand) drops into yellow or red.</p>
+        <p>Both chains see the <b>identical customer demand</b>; any difference comes from the planning logic alone. Watch the order lines: forecast push swings wildly at the supplier while buffers keep the signal calm.</p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="auth-dialog">
+    <form method="dialog" id="auth-form" class="auth">
+      <h2 id="auth-title">Sign in</h2>
+      <p class="muted small">Guests can run simulations. A free account also lets you save scenarios.</p>
+      <label id="name-row" hidden>Display name<input name="display_name" maxlength="60" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Password<input name="password" type="password" required minlength="10" autocomplete="current-password" /></label>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <div class="row">
+        <button class="btn primary" id="auth-submit" value="submit">Sign in</button>
+        <button class="btn ghost" id="auth-switch" type="button">Create account instead</button>
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="save-dialog">
+    <form method="dialog" id="save-form" class="auth">
+      <h2>Save scenario</h2>
+      <label>Name<input name="name" required maxlength="120" /></label>
+      <label>Description<textarea name="description" maxlength="2000" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="is_public" checked /> Visible to everyone</label>
+      <p class="form-error" id="save-error" role="alert"></p>
+      <div class="row">
+        <button class="btn primary" value="submit">Save</button>
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript>The Simulation Lab needs JavaScript to run simulations.</noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+
+      <div class="cols">
+        <div>
+          <a class="brand" href="/" aria-label="FLUXORYN home"><img class="brand-logo" src="/assets/logo-light.png" alt="FLUXORYN" width="260" height="162" /></a>
+          <p class="tag">Orchestrating the Autonomous Supply Chain.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/platform">Platform</a></li>
+            <li><a href="/consulting">Consulting</a></li>
+            <li><a href="/solutions">Solutions</a></li>
+            <li><a href="/lab">Simulation Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Thinking</h4>
+          <ul>
+            <li><a href="/broadcast">Broadcast</a></li>
+            <li><a href="/perspectives">Perspectives</a></li>
+            <li><a href="/company">Company</a></li>
+            <li><a href="/contact">Start a Conversation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="base">
+        <span>© <span data-year>2026</span> FLUXORYN. The Future Is Not Planned. It Is Orchestrated.</span>
+        <a href="/legal">Imprint &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/site.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

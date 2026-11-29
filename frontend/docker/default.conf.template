@@ -32,7 +32,31 @@ server {
         try_files $uri =404;
     }
 
+    location ~* \.(?:svg|png|ico|woff2?)$ {
+        add_header Cache-Control "public, max-age=86400" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    # Clean URLs: /platform -> platform.html
     location / {
-        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-Frame-Options "DENY" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${API_BASE_URL} ${WS_BASE_URL}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    location ~ ^/(.+)\.html$ {
+        return 301 /$1;
+    }
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+    location = /index.html {
+        internal;
     }
 }

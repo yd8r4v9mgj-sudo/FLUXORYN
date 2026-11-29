@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <meta name="theme-color" content="#FCFBF7" />
+  <meta property="og:site_name" content="FLUXORYN" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:image" content="/assets/og.png" />
+  <link rel="stylesheet" href="/css/site.css" />
+{{head_extra}}
+</head>
+<body class="{{body_class}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="FLUXORYN home">
+        <img class="brand-symbol" src="/assets/symbol.png" alt="" width="78" height="30" />
+        <img class="brand-word" src="/assets/wordmark.png" alt="FLUXORYN" width="150" height="15" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+{{nav}}
+        <a class="cta primary small" href="/contact">Start a Conversation <span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{{content}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+{{close}}
+      <div class="cols">
+        <div>
+          <a class="brand" href="/" aria-label="FLUXORYN home"><img class="brand-logo" src="/assets/logo-light.png" alt="FLUXORYN" width="260" height="162" /></a>
+          <p class="tag">Orchestrating the Autonomous Supply Chain.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/platform">Platform</a></li>
+            <li><a href="/consulting">Consulting</a></li>
+            <li><a href="/solutions">Solutions</a></li>
+            <li><a href="/lab">Simulation Lab</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Thinking</h4>
+          <ul>
+            <li><a href="/broadcast">Broadcast</a></li>
+            <li><a href="/perspectives">Perspectives</a></li>
+            <li><a href="/company">Company</a></li>
+            <li><a href="/contact">Start a Conversation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="base">
+        <span>© <span data-year>2026</span> FLUXORYN. The Future Is Not Planned. It Is Orchestrated.</span>
+        <a href="/legal">Imprint &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/site.js" defer></script>
+{{scripts}}
+</body>
+</html>

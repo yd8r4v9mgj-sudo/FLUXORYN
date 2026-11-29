@@ -281,3 +281,45 @@ async fn run_can_be_cancelled_by_owner_only() {
     }
     assert_eq!(status, "cancelled");
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn inquiries_are_stored_and_admin_only_readable() {
+    let Some(app) = app().await else { return };
+    let good = json!({"name": "Ada Lovelace", "email": "ada@example.com", "company": "Analytical",
+                      "role": "COO", "topic": "consulting", "message": "Our inventory decisions come too late."});
+    let (s, v) = call(&app, Method::POST, "/api/inquiries", None, Some(good)).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert!(v["id"].is_string());
+
+    let bad = json!({"name": "A", "email": "nope", "topic": "pricing", "message": "short"});
+    let (s, v) = call(&app, Method::POST, "/api/inquiries", None, Some(bad)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(v["error"]["details"].as_array().unwrap().len(), 4);
+
+    // Honeypot submissions are acknowledged but not stored.
+    let bot = json!({"name": "Bot", "email": "b@example.com", "topic": "other", "message": "buy cheap things now", "website": "x"});
+    let (s, v) = call(&app, Method::POST, "/api/inquiries", None, Some(bot)).await;
+    assert_eq!(s, StatusCode::ACCEPTED);
+    assert!(v["id"].is_null());
+
+    // Reading requires the admin role.
+    let guest = guest_token(&app).await;
+    let (s, _) = call(&app, Method::GET, "/api/inquiries", Some(guest.as_str()), None).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let reg = json!({"email": "admin@fluxoryn.test", "password": "a-long-password", "display_name": "Admin"});
+    let (s, v) = call(&app, Method::POST, "/api/auth/register", None, Some(reg.clone())).await;
+    let token = if s == StatusCode::CREATED {
+        v["token"].as_str().unwrap().to_string()
+    } else {
+        let login = json!({"email": "admin@fluxoryn.test", "password": "a-long-password"});
+        let (_, v) = call(&app, Method::POST, "/api/auth/login", None, Some(login)).await;
+        v["token"].as_str().unwrap().to_string()
+    };
+    let (s, v) = call(&app, Method::GET, "/api/inquiries", Some(token.as_str()), None).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert!(v
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|i| i["email"] == json!("ada@example.com")));
+}

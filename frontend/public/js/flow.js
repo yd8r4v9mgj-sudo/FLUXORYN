@@ -6,12 +6,12 @@ import { clamp, lerp } from './scales.js';
 import { fmtCompact } from './format.js';
 
 const LANES = [
-  { key: 'traditional', title: 'Traditional · forecast push', color: '#f5a524' },
-  { key: 'demand_driven', title: 'Demand-driven · DDMRP buffers', color: '#2dd4bf' },
+  { key: 'traditional', title: 'Traditional · forecast push', color: '#8C8F8A' },
+  { key: 'demand_driven', title: 'Demand-driven · DDMRP buffers', color: '#5B7C68' },
 ];
 // Screen order left -> right: Supplier, Factory, Distributor, Retailer.
 const SCREEN = [3, 2, 1, 0];
-const ZONE = { red: '#ef4444', yellow: '#facc15', green: '#22c55e' };
+const ZONE = { red: '#D9726B', yellow: '#E8A04B', green: '#73A580' };
 
 export class FlowView {
   constructor(canvas, nodeNames) {
@@ -154,7 +154,7 @@ export class FlowView {
       ctx.font = '600 13px Inter, system-ui, sans-serif';
       ctx.fillText(lane.title, 12, top + 10);
       if (li === 1) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.strokeStyle = 'rgba(45, 52, 54,0.08)';
         ctx.beginPath();
         ctx.moveTo(0, top + 0.5);
         ctx.lineTo(L.w, top + 0.5);
@@ -162,7 +162,7 @@ export class FlowView {
       }
 
       // Conveyor line.
-      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.strokeStyle = 'rgba(45, 52, 54,0.10)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(L.xs[0], cy);
@@ -170,7 +170,7 @@ export class FlowView {
       ctx.stroke();
 
       ctx.font = '11px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#8b93a7';
+      ctx.fillStyle = '#6B7280';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillText('Raw material', L.xs[0], cy + 14);
@@ -195,7 +195,7 @@ export class FlowView {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.font = '11px Inter, system-ui, sans-serif';
-      ctx.fillStyle = cust.backlog > 0.5 ? '#ef4444' : '#8b93a7';
+      ctx.fillStyle = cust.backlog > 0.5 ? '#C2554E' : '#6B7280';
       ctx.fillText(`demand ${fmtCompact(this.curr.demand)}/d`, L.xs[5], cy + 30);
       if (cust.backlog > 0.5) ctx.fillText(`short ${fmtCompact(cust.backlog)}`, L.xs[5], cy + 46);
     });
@@ -236,14 +236,14 @@ export class FlowView {
     const { ctx } = this;
     const bx = x - L.boxW / 2;
     const by = cy - L.boxH / 2;
-    ctx.fillStyle = 'rgba(20,24,36,0.92)';
-    ctx.strokeStyle = node.backlog > 0.5 ? '#ef4444' : 'rgba(255,255,255,0.14)';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = node.backlog > 0.5 ? '#C2554E' : 'rgba(45, 52, 54,0.14)';
     ctx.lineWidth = node.backlog > 0.5 ? 2 : 1;
     roundRect(ctx, bx, by, L.boxW, L.boxH, 10);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#e8ecf4';
+    ctx.fillStyle = '#2D3436';
     ctx.font = '600 11px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -256,7 +256,7 @@ export class FlowView {
     const gh = L.boxH - 46;
     const scale = this.inventoryScale[ni];
     const toY = (v) => gy + gh - clamp(v / scale, 0, 1) * gh;
-    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillStyle = 'rgba(45, 52, 54,0.05)';
     ctx.fillRect(gx, gy, gw, gh);
     if (node.buffer) {
       const z = node.buffer;
@@ -273,7 +273,7 @@ export class FlowView {
       ctx.globalAlpha = 1;
       // Net flow position marker.
       const nfY = toY(Math.max(0, z.net_flow));
-      ctx.strokeStyle = ZONE[z.zone] ?? '#e8ecf4';
+      ctx.strokeStyle = ZONE[z.zone] ?? '#2D3436';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(gx - 4, nfY);
@@ -288,11 +288,11 @@ export class FlowView {
     ctx.globalAlpha = 1;
 
     ctx.font = '11px Inter, system-ui, sans-serif';
-    ctx.fillStyle = '#c9cfdb';
+    ctx.fillStyle = '#4A5355';
     ctx.textBaseline = 'bottom';
     ctx.fillText(`stock ${fmtCompact(onHand)}`, x, by + L.boxH - 5);
     if (node.backlog > 0.5) {
-      ctx.fillStyle = '#ef4444';
+      ctx.fillStyle = '#C2554E';
       ctx.textBaseline = 'top';
       ctx.fillText(`backlog ${fmtCompact(node.backlog)}`, x, by + L.boxH + 4);
     }

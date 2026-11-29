@@ -1,0 +1,47 @@
+<!--
+title: Start a Conversation · FLUXORYN
+description: Start a conversation with FLUXORYN about decision intelligence, consulting and the autonomous supply chain.
+nav:
+close: no
+head: <script src="/config.js"></script>
+script: module:/js/contact.js
+-->
+    <section class="page-hero">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Start a Conversation</p>
+          <h1 class="display">Where Should Your Supply Chain Start Thinking?</h1>
+          <p class="lead">Tell us about the decision that matters most to your network. We will respond personally.</p>
+          <div class="stack" style="margin-top:44px">
+            <div class="callout">Begin with one decision domain. Prove the value. Expand with confidence.</div>
+            <p class="small muted">Prefer to explore first? <a href="/lab">Run a live simulation</a> or read our <a href="/perspectives">Perspectives</a>.</p>
+          </div>
+        </div>
+        <div>
+          <form class="form card" id="contact-form" novalidate>
+            <div class="row2">
+              <label>Name<input name="name" autocomplete="name" required maxlength="120" /></label>
+              <label>Business email<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+            </div>
+            <div class="row2">
+              <label>Company<input name="company" autocomplete="organization" maxlength="160" /></label>
+              <label>Role<input name="role" autocomplete="organization-title" maxlength="120" /></label>
+            </div>
+            <label>Topic
+              <select name="topic">
+                <option value="platform">The FLUXORYN platform</option>
+                <option value="consulting">Consulting and transformation</option>
+                <option value="solutions">A specific decision domain</option>
+                <option value="broadcast">FLUXORYN Broadcast</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label>What decision would you like to improve?<textarea name="message" required maxlength="4000"></textarea></label>
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that FLUXORYN may use these details to respond to my enquiry, as described in the <a href="/legal#privacy">privacy notice</a>.</span></label>
+            <div><button class="cta primary" type="submit">Start the Conversation <span class="arrow" aria-hidden="true">→</span></button></div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>

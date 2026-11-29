@@ -47,8 +47,8 @@ export class LineChart {
     const scale = niceScale(this.yMin, max, 5);
     const x = linear(0, Math.max(1, this.data.xMax - 1), pad.l, w - pad.r);
     const y = linear(scale.min, scale.max, h - pad.b, pad.t);
-    const grid = css('--grid', 'rgba(255,255,255,0.08)');
-    const muted = css('--muted', '#8b93a7');
+    const grid = css('--grid', 'rgba(45, 52, 54,0.07)');
+    const muted = css('--muted', '#6B7280');
 
     // Event bands (shock, disruption).
     for (const b of this.data.bands ?? []) {
@@ -102,7 +102,7 @@ export class LineChart {
 
     if (this.data.cursor !== null && this.data.cursor !== undefined) {
       const cx = Math.round(x(this.data.cursor)) + 0.5;
-      ctx.strokeStyle = css('--fg', '#e8ecf4');
+      ctx.strokeStyle = css('--fg', '#2D3436');
       ctx.globalAlpha = 0.35;
       ctx.beginPath();
       ctx.moveTo(cx, pad.t);
