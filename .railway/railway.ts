@@ -1,9 +1,9 @@
 // Railway Infrastructure as Code for FLUXORYN.
 // Preview with `railway config plan`, apply with `railway config apply`
-// (see docs/DEPLOYMENT.md). Replace GITHUB_REPO with your fork.
+// (see docs/DEPLOYMENT.md). Change GITHUB_REPO if you fork the project.
 import { defineRailway, github, group, postgres, preserve, project, redis, service } from "railway/iac";
 
-const GITHUB_REPO = "YOUR_GITHUB_USER/fluxoryn";
+const GITHUB_REPO = "yd8r4v9mgj-sudo/FLUXORYN";
 
 export default defineRailway((ctx) => {
   const prod = ctx.environment === "production";
