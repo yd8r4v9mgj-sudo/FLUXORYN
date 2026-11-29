@@ -47,7 +47,7 @@ p.strong, .strong { color: var(--ink); font-weight: 600; }
 .small { font-size: 14px; }
 
 /* ---------- header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(248, 250, 252, 0.86); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(252, 251, 247, 0.88); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .site-header.scrolled { border-bottom-color: var(--line); }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
@@ -290,3 +290,14 @@ a.chip:hover { border-color: var(--blue); color: var(--ink); text-decoration: no
 .site-footer .brand-logo { width: 230px; height: auto; }
 .site-footer .tag { display: none; }
 @media (max-width: 560px) { .brand .brand-symbol { height: 24px; } .brand .brand-word { height: 13px; } }
+
+/* Collapse the navigation before it can collide with the logo. */
+.brand { flex-shrink: 0; }
+@media (max-width: 1120px) {
+  .nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--bg); flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 24px 24px; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 0; width: 100%; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .nav a[aria-current="page"] { box-shadow: none; color: var(--blue-ink); }
+  .nav .cta { margin-top: 18px; border-bottom: 0; width: auto; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+}
